@@ -185,7 +185,6 @@ nav .wrap a.active{color:var(--terra);font-weight:600}
 #totop.show{opacity:1;transform:none;pointer-events:auto}
 #totop:hover{background:var(--sage);color:#14261c}
 [tabindex="-1"]:focus{outline:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.flash{animation:none}#prog{display:none}}
 </style></head><body>
 <div class="checker"></div>
 <nav><div id="prog"></div><div class="wrap"><b>Gail</b><a href="#about">About</a><a href="#skills">Skills</a><a href="#cases">Case Studies</a><a href="#docs">Documentation</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></div></nav>
@@ -340,7 +339,7 @@ bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function
 
 <script>
 (function(){
-var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reduce=false; /* effects always on, even if the device has animations turned off */
 var nav=document.querySelector('nav'),prog=document.getElementById('prog'),totop=document.getElementById('totop');
 function navH(){return nav?nav.offsetHeight:50}
 function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
